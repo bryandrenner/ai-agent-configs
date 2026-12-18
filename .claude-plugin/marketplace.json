@@ -6,9 +6,8 @@
   },
   "plugins": [
     {
-      "name": "drenner-toolkit",
-      "source": "./claude/shared/plugins/drenner-toolkit",
-      "description": "My personal Claude skills"
+      "name": "bryan",
+      "source": "./claude/plugins/bryan"
     }
   ]
 }

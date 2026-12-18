@@ -1,9 +1,30 @@
 [tools]
 node = "26.13.1"
 
+[hooks]
+postinstall = "npm ci"
+
 [tasks.format]
 description = "Format all files"
 run = "npm run format"
 
-[hooks]
-postinstall = "npm ci"
+[tasks.verify]
+description = "Validate the Claude marketplace and plugins"
+depends = ["check-marketplace-root", "check-claude-plugins"]
+
+[tasks.check-marketplace-root]
+description = "Validate the Claude marketplace manifest"
+hide = true
+run = "claude plugin validate --strict ."
+
+[tasks.check-claude-plugins]
+description = "Validate each Claude plugin"
+hide = true
+# `claude plugin validate` silently ignores all but its first path, so a bare glob would only check one plugin.
+run = '''
+status=0
+for plugin in ./claude/plugins/*/; do
+  claude plugin validate --strict "$plugin" || status=1
+done
+exit $status
+'''

@@ -16,6 +16,14 @@ Run this after cloning, nuking, or switching to a branch or commit with differen
 mise install
 ```
 
+### Verify the marketplace and plugins
+
+Run this after changing the marketplace or a plugin. It requires the `claude` CLI.
+
+```sh
+mise verify
+```
+
 ## Uncommon tasks
 
 ### Format files

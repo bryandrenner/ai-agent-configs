@@ -17,7 +17,7 @@ Sections are in priority order. Report higher-priority issues first.
 - Alt text that is a filename (`img_1234.jpg`) or a placeholder (`screenshot`, `image`).
 - Alt text that leaves out text visible in the image.
 - Alt text that starts with "image of". Screen readers already announce the image. "Screenshot of" is fine.
-- Complex images (charts, infographics): summarize the data in the alt text and put the longer description in nearby text or linked content. Use `<details>` only where the document's Markdown flavor allows it (see `drenner-toolkit:markdown`).
+- Complex images (charts, infographics): summarize the data in the alt text and put the longer description in nearby text or linked content. Use `<details>` only where the document's Markdown flavor allows it (see `bryan:markdown`).
 
 ### Heading hierarchy
 
