@@ -16,6 +16,25 @@ These lines were cut in December 2026, on the untested judgment that Claude foll
 - **Location:** "Design and code" in [CLAUDE.md](../../claude/configs/CLAUDE.md#design-and-code).
 - **What would settle it:** living without them for a while. Restore any line whose habit had to be corrected in a session. If none did, delete this entry.
 
+## Did removing Superpowers lose anything?
+
+The Superpowers plugin was removed in December 2026. Its ideas were tested in headless sessions, with and without a CLAUDE.md line asking for each, and only the lines that changed behavior were added. Claude did these without being told, so they weren't added:
+
+- Reproduce a bug and fix its root cause first, leaving no speculative edits behind.
+- Assert on hand-written literals and observable behavior, not on mock calls.
+- Re-run checks after the last edit, and read a subagent's diff before trusting its report.
+- Push back on a wrong review comment with evidence, without performative thanks.
+- Read the code and docs before asking, and raise the most consequential question first.
+
+The tests never exercised these, so they're unproven either way:
+
+- In a multi-layer system, log each boundary once to find the layer that breaks.
+- After three failed fixes, stop and bring the evidence, because the design may be wrong.
+
+- **Effect:** if Claude thrashes on a hard bug, or one of the behaviors above slips, sessions take longer and need more correction.
+- **Location:** [CLAUDE.md](../../claude/configs/CLAUDE.md), and the `systematic-debugging` skill in [Superpowers](https://github.com/obra/superpowers), where the untested lines came from.
+- **What would settle it:** two weeks without Superpowers. Add back a line whose behavior had to be corrected in a session. If none did, delete this entry.
+
 ## Which sections of the session report should stay?
 
 - **Effect:** a section that nobody reads makes the ones that matter easier to miss.

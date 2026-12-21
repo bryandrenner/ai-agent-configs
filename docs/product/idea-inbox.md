@@ -28,13 +28,5 @@ Directive: keep the consumer idempotent, because messages can arrive twice
 An agent could keep its progress, next steps, and open threads in `.agents/handoff.md` on a feature branch, and delete it before merging.
 
 - **Gain:** a new session could pick up unplanned work where the last one stopped.
-- **Cost:** it overlaps with the Superpowers plugin, which already tracks progress through a written plan. It also assumes feature branches, and most of these repositories work on `main`.
+- **Cost:** it assumes feature branches, and most of these repositories work on `main`. Stories are also meant to be small enough to design and build in one plan mode session.
 - **What would settle it:** losing track of unplanned work between sessions three times.
-
-## A set place for architecture decisions
-
-Agents could record each architecture decision as its own document in `docs/adr/`.
-
-- **Gain:** each decision keeps its context and its rejected alternatives together.
-- **Cost:** a second home for decisions, because the repositories already record them in technical specs and lists of rejected refactors.
-- **What would settle it:** struggling to find why a decision was made in a technical spec.

@@ -48,6 +48,8 @@ Cover behavior that's visible from outside the target, at each level of the Test
 3. **Integration:** real connections to external systems.
 4. **End-to-end:** a running instance in a real deployment environment.
 
+See each new test fail before trusting it: write it before the code it tests, or break that code once to check.
+
 ## Logging
 
 Log proactively, at the right severity:
@@ -66,7 +68,8 @@ Log proactively, at the right severity:
 
 ## Planning
 
-- Identify gaps and inconsistencies before implementing. Ask instead of assuming.
+- Identify gaps and inconsistencies before implementing. Ask instead of assuming, and say which option you'd pick.
+- When acting on review comments, ask about every unclear one before changing anything.
 - Implement outside-in, to avoid gold-plating the backend: user stories drive the UI or API, which drives the backend.
 - Before finalizing a plan for a non-trivial change to existing code, ask me about low-effort, high-impact refactors and test coverage to do first.
 - Gate WIP code paths behind environment-based feature flags, to keep branches short-lived.
