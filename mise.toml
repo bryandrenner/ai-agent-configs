@@ -1,5 +1,6 @@
 [tools]
 node = "26.13.1"
+shellcheck = "0.12.0"
 
 [hooks]
 postinstall = "npm ci"
@@ -9,8 +10,13 @@ description = "Format all files"
 run = "npm run format"
 
 [tasks.verify]
-description = "Validate the Claude marketplace and plugins"
-depends = ["check-marketplace-root", "check-claude-plugins"]
+description = "Validate the Claude marketplace and plugins, and check and test the hooks"
+depends = [
+  "check-marketplace-root",
+  "check-claude-plugins",
+  "check-hooks",
+  "test-hooks",
+]
 
 [tasks.check-marketplace-root]
 description = "Validate the Claude marketplace manifest"
@@ -28,3 +34,13 @@ for plugin in ./claude/plugins/*/; do
 done
 exit $status
 '''
+
+[tasks.check-hooks]
+description = "Lint the Claude hooks"
+hide = true
+run = "shellcheck --external-sources claude/configs/hooks/*.sh"
+
+[tasks.test-hooks]
+description = "Test the Claude hooks"
+hide = true
+run = "npm test"

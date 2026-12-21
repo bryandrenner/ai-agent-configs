@@ -16,9 +16,9 @@ Run this after cloning, nuking, or switching to a branch or commit with differen
 mise install
 ```
 
-### Verify the marketplace and plugins
+### Verify the marketplace, plugins, and hooks
 
-Run this after changing the marketplace or a plugin. It requires the `claude` CLI.
+Run this after changing the marketplace, a plugin, or a hook. It requires the `claude` CLI and `jq`.
 
 ```sh
 mise verify

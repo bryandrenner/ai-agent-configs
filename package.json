@@ -6,7 +6,8 @@
   },
   "scripts": {
     "format": "prettier . --write",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "node --test tests/"
   },
   "devDependencies": {
     "husky": "^9.1.7",
