@@ -4,7 +4,7 @@ These steps change files that hold your own machine's settings, so they can't be
 
 ## Turn on the session report hooks
 
-The [session report rule](../configs/rules/session-report.md) asks Claude to end its work with a status footer. These hooks send Claude back when the footer is missing or contradicts Git, then play a sound and show the status in a desktop alert.
+The [session report rule](../configs/rules/session-report.md) asks Claude to end its work with a status footer. These hooks send Claude back when the footer is missing or contradicts Git, then play a sound and show the status in a desktop alert. They also play a sound and show an alert when Claude asks for permission, asks you a question, or has waited a while for your reply.
 
 They need `jq`, which macOS 15 and later include.
 
@@ -13,7 +13,7 @@ They need `jq`, which macOS 15 and later include.
 1. Merge the entries in [settings-hooks.json](settings-hooks.json) into its `hooks`:
    - `UserPromptSubmit`: add the entry.
    - `Stop`: add the entry, and remove any entry that plays a sound. Claude Code runs `Stop` hooks side by side, so a separate sound also plays when Claude is sent back.
-   - `Notification`: add the entry beside any you have.
+   - `Notification`: add the entry, and remove any entry that plays a sound, because the hook plays its own.
 1. Run `~/.claude/hooks/notify.sh "Test" "Hello"`. If no alert appears, allow notifications for Script Editor in **System Settings > Notifications**.
 1. Start a new session, and check that `/hooks` lists the entries. Then ask Claude to create a file in a scratch repository. The reply should end with the footer, and you should hear one sound and see one alert.
 

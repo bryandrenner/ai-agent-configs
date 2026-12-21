@@ -363,6 +363,28 @@ describe('the sound and the alert', () => {
     const [alert] = await calls('osascript')
     assert.match(alert, /Claude needs your permission/)
   })
+
+  const sounds = {
+    permission_prompt: 'Funk',
+    idle_prompt: 'Funk',
+    elicitation_dialog: 'Ping',
+  }
+  for (const [type, sound] of Object.entries(sounds)) {
+    test(`play ${sound} for ${type}`, async () => {
+      run('notify.sh', { cwd: repo, notification_type: type })
+
+      const played = await calls('afplay')
+      assert.equal(played.length, 1)
+      assert.match(played[0], new RegExp(`/${sound}\\.aiff`))
+    })
+  }
+
+  test('play no sound for another kind of notification', async () => {
+    run('notify.sh', { cwd: repo, notification_type: 'auth_success' })
+
+    assert.deepEqual(await calls('afplay'), [])
+    assert.equal((await calls('osascript')).length, 1)
+  })
 })
 
 test('the hooks never change the repository', () => {
