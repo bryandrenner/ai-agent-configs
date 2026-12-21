@@ -62,3 +62,13 @@ When Claude finishes or pauses work, its message ends with what needs your atten
 ### Triaging follow-ups
 
 Claude logs what it notices outside its task, rather than fixing it, in the documents that [CLAUDE.md](claude/configs/CLAUDE.md#follow-ups) lists. Go through them now and then. Fix an entry, move it to an epic, story, or issue, or delete it.
+
+### Learning as you go
+
+To have Claude explain a technology that you're learning, in `[101]` comments beside the code, list it in that repository's `AGENTS.md` or `CLAUDE.md`:
+
+```md
+101 topics: Pulumi, Python (use the bryan:teaching-notes skill)
+```
+
+Take a topic off the list once you know it, and ask Claude to strip its notes.
