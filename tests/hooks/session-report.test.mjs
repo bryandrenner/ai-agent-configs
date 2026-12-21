@@ -349,13 +349,28 @@ describe('the sound and the alert', () => {
     assert.equal((await calls('osascript')).length, 1)
   })
 
-  test('play only the sound for an answer without a footer', async () => {
+  test('play only Submarine for an answer without a footer', async () => {
     prompt()
     stop({ message: 'Hello.' })
 
-    assert.equal((await calls('afplay')).length, 1)
+    assertPlayed(await calls('afplay'), 'Submarine')
     assert.deepEqual(await calls('osascript'), [])
   })
+
+  const statusSounds = {
+    '✅ DONE · Effort': 'Blow',
+    '❓ WAITING ON YOU · Effort': 'Hero',
+    '🛑 STOPPED · Effort': 'Sosumi',
+    '⏳ WORKING · Effort': 'Ping',
+  }
+  for (const [status, sound] of Object.entries(statusSounds)) {
+    test(`play ${sound} when the status is ${status}`, async () => {
+      prompt()
+      assertAllowed(stop({ message: footer({ status }) }))
+
+      assertPlayed(await calls('afplay'), sound)
+    })
+  }
 
   test('alert with the message when Claude needs permission', async () => {
     run('notify.sh', { cwd: repo, message: 'Claude needs your permission' })
@@ -364,26 +379,76 @@ describe('the sound and the alert', () => {
     assert.match(alert, /Claude needs your permission/)
   })
 
-  const sounds = {
-    permission_prompt: 'Funk',
-    idle_prompt: 'Funk',
-    elicitation_dialog: 'Ping',
-  }
-  for (const [type, sound] of Object.entries(sounds)) {
-    test(`play ${sound} for ${type}`, async () => {
+  for (const type of [
+    'permission_prompt',
+    'elicitation_dialog',
+    'elicitation_url_dialog',
+  ]) {
+    test(`play Hero for ${type}`, async () => {
       run('notify.sh', { cwd: repo, notification_type: type })
 
-      const played = await calls('afplay')
-      assert.equal(played.length, 1)
-      assert.match(played[0], new RegExp(`/${sound}\\.aiff`))
+      assertPlayed(await calls('afplay'), 'Hero')
     })
   }
 
-  test('play no sound for another kind of notification', async () => {
-    run('notify.sh', { cwd: repo, notification_type: 'auth_success' })
+  for (const tool of ['AskUserQuestion', 'ExitPlanMode']) {
+    test(`stay silent for the permission prompt that follows ${tool}`, async () => {
+      // The PreToolUse hook already announced it, about six seconds earlier.
+      run('notify.sh', {
+        cwd: repo,
+        notification_type: 'permission_prompt',
+        message: `Claude needs your permission to use ${tool}`,
+      })
 
-    assert.deepEqual(await calls('afplay'), [])
-    assert.equal((await calls('osascript')).length, 1)
+      assert.deepEqual(await calls('afplay'), [])
+      assert.deepEqual(await calls('osascript'), [])
+    })
+  }
+
+  for (const type of ['idle_prompt', 'auth_success']) {
+    test(`play no sound for ${type}`, async () => {
+      run('notify.sh', { cwd: repo, notification_type: type })
+
+      assert.deepEqual(await calls('afplay'), [])
+      assert.equal((await calls('osascript')).length, 1)
+    })
+  }
+
+  const blockingTools = {
+    AskUserQuestion: /Claude has a question/,
+    ExitPlanMode: /Plan ready for review/,
+  }
+  for (const [tool, body] of Object.entries(blockingTools)) {
+    test(`play Hero and alert when Claude calls ${tool}`, async () => {
+      const result = run('notify.sh', {
+        cwd: repo,
+        hook_event_name: 'PreToolUse',
+        tool_name: tool,
+        tool_input: {},
+      })
+
+      // Any output or other exit code could affect whether the tool runs.
+      assert.equal(result.status, 0)
+      assert.equal(result.stdout, '')
+      assertPlayed(await calls('afplay'), 'Hero')
+      const alerts = await calls('osascript')
+      assert.equal(alerts.length, 1)
+      assert.match(alerts[0], body)
+    })
+  }
+
+  test('play Sosumi and alert with the error when an API error stops Claude', async () => {
+    run('notify.sh', {
+      cwd: repo,
+      hook_event_name: 'StopFailure',
+      error: 'rate_limit',
+      last_assistant_message: 'API Error: Rate limit reached',
+    })
+
+    assertPlayed(await calls('afplay'), 'Sosumi')
+    const alerts = await calls('osascript')
+    assert.equal(alerts.length, 1)
+    assert.match(alerts[0], /Claude stopped .*API Error: Rate limit reached/)
   })
 })
 
@@ -445,6 +510,11 @@ function assertAllowed(result) {
 function assertSentBack(result, reason) {
   assert.equal(result.status, SENT_BACK, 'expected Claude to be sent back')
   assert.match(result.stderr, reason)
+}
+
+function assertPlayed(played, sound) {
+  assert.equal(played.length, 1)
+  assert.match(played[0], new RegExp(`/${sound}\\.aiff`))
 }
 
 /** Reads a stand-in's calls, allowing for hooks that make them in the background. */

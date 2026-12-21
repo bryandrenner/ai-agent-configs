@@ -113,13 +113,21 @@ check_pushed() {
     send_back "Changes says pushed, but $branch is $ahead commit(s) ahead of its upstream."
 }
 
+# One sound per state, matching notify.sh for the states the two share.
 announce() {
+  local sound
+  case "$status" in
+  '✅ DONE'*) sound=Blow ;;
+  '❓ WAITING ON YOU'*) sound=Hero ;;
+  '🛑 STOPPED'*) sound=Sosumi ;;
+  '⏳ WORKING'*) sound=Ping ;;
+  *) sound=Submarine ;; # An answer without a footer, or a footer that went through malformed.
+  esac
   # In the background and detached from this script's output, so that Claude Code doesn't wait.
-  if command -v afplay >/dev/null; then
-    afplay /System/Library/Sounds/Glass.aiff >/dev/null 2>&1 &
-  fi
   if [[ -n "$status" ]]; then
-    "$here/notify.sh" "Claude · $(basename "${cwd:-?}")" "$status" >/dev/null 2>&1 &
+    "$here/notify.sh" "Claude · $(basename "${cwd:-?}")" "$status" "$sound" >/dev/null 2>&1 &
+  elif command -v afplay >/dev/null; then
+    afplay "/System/Library/Sounds/$sound.aiff" >/dev/null 2>&1 &
   fi
 }
 

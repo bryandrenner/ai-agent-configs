@@ -20,9 +20,24 @@
         ]
       }
     ],
+    "StopFailure": [
+      {
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/notify.sh" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion|ExitPlanMode",
+        "hooks": [
+          { "type": "command", "command": "$HOME/.claude/hooks/notify.sh" }
+        ]
+      }
+    ],
     "Notification": [
       {
-        "matcher": "permission_prompt|idle_prompt|elicitation_dialog",
+        "matcher": "permission_prompt|elicitation_dialog|elicitation_url_dialog",
         "hooks": [
           { "type": "command", "command": "$HOME/.claude/hooks/notify.sh" }
         ]
