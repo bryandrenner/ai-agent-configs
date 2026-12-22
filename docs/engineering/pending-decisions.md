@@ -40,3 +40,15 @@ The tests never exercised these, so they're unproven either way:
 - **Effect:** a section that nobody reads makes the ones that matter easier to miss.
 - **Location:** [session-report.md](../../claude/configs/rules/session-report.md).
 - **What would settle it:** two weeks of use, from when the hooks are turned on. Cut or merge the sections that didn't get read or acted on.
+
+## Which held-back questions does the implementation quality review need?
+
+These were left out of the skill in December 2026, until a report shows the need:
+
+- Questions of their own for test suites, schemas and migrations, CI pipelines, and UI components. Watch test suites first, because the size signals skip test files.
+- "Check whether newer versions of the stack have made custom code unnecessary."
+- One neutral line on what a settled tool or spec costs, without critiquing the choice.
+
+- **Effect:** a report may treat these areas thinly, or miss an obvious case.
+- **Location:** [criteria.md](../../claude/plugins/bryan/skills/implementation-quality-review/references/criteria.md), and "Coverage and assumptions" in [report.md](../../claude/plugins/bryan/skills/implementation-quality-review/references/report.md).
+- **What would settle it:** the first reports on a library, a monorepo, and an infrastructure repository. Before each run, write down your own top five problems, then add a question only for what the report missed. If they missed nothing, delete this entry.
